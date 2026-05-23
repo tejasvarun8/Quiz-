@@ -1,0 +1,129 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #0f0c29, #302b63, #24243e);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 15px;
+  font-size: 20px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px #7b2ff7;
+}
+
+/* FLOATING BLOBS */
+.bg-blobs::before,
+.bg-blobs::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #7b2ff7, transparent);
+  border-radius: 50%;
+  animation: float 10s infinite ease-in-out;
+  z-index: -1;
+}
+
+.bg-blobs::before {
+  top: 10%;
+  left: 10%;
+}
+
+.bg-blobs::after {
+  bottom: 10%;
+  right: 10%;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-40px); }
+}
+
+/* SCREENS */
+.screen {
+  position: absolute;
+  width: 100%;
+  top: 80px;
+  left: 0;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: 0.5s;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* THEMES */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.theme-card {
+  padding: 30px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#7b2ff7,#c471f5);
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(123,47,247,0.6);
+}
+
+.theme-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 25px #c471f5;
+}
+
+/* QUESTION */
+#question {
+  margin: 20px 0;
+  animation: slide 0.4s;
+}
+
+/* OPTIONS */
+#options button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#options button:hover {
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px #7b2ff7;
+}
+
+/* PROGRESS */
+.progress {
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#7b2ff7,#c471f5);
+  transition: 0.4s;
+}
+
+/* ANIMATIONS */
+@keyframes slide {
+  from {opacity:0; transform:translateX(-20px);}
+  to {opacity:1; transform:translateX(0);}
+}
